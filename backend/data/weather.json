@@ -1,0 +1,5 @@
+{
+  "labels":      ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+  "rainfall":    [52, 38, 70, 110, 145, 190],
+  "temperature": [24, 26, 29,  33,  36,  34]
+}

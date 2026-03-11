@@ -1,0 +1,300 @@
+/* =============================================================
+   AgriShield – Main Stylesheet
+   File: frontend/css/styles.css
+   ============================================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:    #2e7d32;
+  --green-lt: #4caf50;
+  --green-bg: #e8f5e9;
+  --red:      #c62828;
+  --red-lt:   #ef5350;
+  --red-bg:   #ffebee;
+  --amber:    #f57f17;
+  --amber-lt: #ffa726;
+  --amber-bg: #fff8e1;
+  --blue:     #1565c0;
+  --blue-lt:  #42a5f5;
+  --gray-50:  #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #eeeeee;
+  --gray-400: #bdbdbd;
+  --gray-600: #757575;
+  --gray-800: #424242;
+  --gray-900: #212121;
+  --nav-h:    56px;
+  --shadow:   0 1px 4px rgba(0,0,0,.10);
+  --shadow-md:0 2px 10px rgba(0,0,0,.12);
+  --radius:   8px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--gray-100);
+  color: var(--gray-900);
+  min-height: 100vh;
+}
+
+/* ── NAV ─────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center;
+  height: var(--nav-h);
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 24px;
+  gap: 0;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 17px;
+  color: var(--green);
+  margin-right: 32px;
+  text-decoration: none;
+}
+.nav-brand svg { width: 28px; height: 28px; }
+.nav-links { display: flex; gap: 4px; flex: 1; }
+.nav-links a {
+  padding: 6px 14px;
+  font-size: 14px; font-weight: 500;
+  color: var(--gray-600);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background .15s, color .15s;
+}
+.nav-links a:hover { background: var(--gray-100); color: var(--gray-900); }
+.nav-links a.active {
+  color: var(--green);
+  border-bottom: 2px solid var(--green);
+  border-radius: 0;
+}
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.nav-bell {
+  position: relative; cursor: pointer;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: none; background: transparent;
+  color: var(--gray-600);
+  transition: background .15s;
+}
+.nav-bell:hover { background: var(--gray-100); }
+.nav-bell .badge {
+  position: absolute; top: 4px; right: 4px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red-lt); border: 2px solid #fff;
+}
+.nav-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--gray-200);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--gray-600);
+  cursor: pointer;
+}
+
+/* ── LAYOUT ──────────────────────────────────── */
+main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; }
+
+/* ── STAT CARDS ──────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid transparent;
+}
+.stat-card.blue  { border-color: var(--blue-lt); }
+.stat-card.red   { border-color: var(--red-lt); }
+.stat-card.amber { border-color: var(--amber-lt); }
+.stat-card.green { border-color: var(--green-lt); }
+
+.stat-label { font-size: 11px; font-weight: 600; color: var(--gray-600); text-transform: uppercase; letter-spacing: .5px; }
+.stat-value { font-size: 30px; font-weight: 700; line-height: 1.2; margin: 4px 0 6px; }
+.stat-card.blue  .stat-value { color: var(--blue); }
+.stat-card.red   .stat-value { color: var(--red-lt); }
+.stat-card.amber .stat-value { color: var(--amber); }
+.stat-card.green .stat-value { color: var(--green-lt); }
+
+.stat-sub { font-size: 11px; color: var(--gray-600); }
+.stat-sub.up   { color: var(--green); }
+.stat-sub.warn { color: var(--red-lt); font-weight: 600; }
+.stat-sub.info { color: var(--amber); font-weight: 600; }
+.stat-sub.ok   { color: var(--green-lt); font-weight: 600; }
+
+/* ── MID ROW ─────────────────────────────────── */
+.mid-row {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: start;
+}
+
+/* ── CARD BASE ───────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-header {
+  padding: 14px 20px 10px;
+  font-size: 14px; font-weight: 700;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+/* ── AI RISK FORM ────────────────────────────── */
+.ai-form { padding: 16px 20px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-600); margin-bottom: 4px; }
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--gray-900);
+  background: #fff;
+  outline: none;
+  transition: border-color .15s;
+}
+.form-group input:focus,
+.form-group select:focus { border-color: var(--green); }
+.form-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+
+.btn-predict {
+  width: 100%;
+  height: 38px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background .15s, transform .1s;
+}
+.btn-predict:hover { background: #1b5e20; }
+.btn-predict:active { transform: scale(.98); }
+
+.prediction-box {
+  margin-top: 12px;
+  border: 1px dashed var(--gray-400);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  min-height: 60px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+}
+.pred-title { font-size: 10px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: .5px; }
+.pred-body { font-size: 12px; color: var(--gray-600); }
+.pred-result { font-size: 15px; font-weight: 700; }
+.pred-result.low    { color: var(--green-lt); }
+.pred-result.medium { color: var(--amber); }
+.pred-result.high   { color: var(--red-lt); }
+.pred-detail { font-size: 11px; color: var(--gray-600); }
+.pred-spinning { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── MAP ─────────────────────────────────────── */
+.map-area {
+  position: relative;
+  height: 340px;
+}
+.map-legend {
+  display: flex; gap: 14px;
+  font-size: 12px; font-weight: 500; color: var(--gray-600);
+}
+.map-legend span { display: flex; align-items: center; gap: 4px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot.red    { background: var(--red-lt); }
+.dot.amber  { background: var(--amber-lt); }
+.dot.green  { background: var(--green-lt); }
+
+#farmMap { width: 100%; height: 100%; z-index: 0; }
+
+/* Leaflet popup tweak */
+.leaflet-popup-content { font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.6; }
+.leaflet-popup-content strong { font-size: 13px; }
+.risk-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px; font-weight: 600;
+  margin-top: 3px;
+}
+.risk-badge.high   { background: #ffebee; color: #c62828; }
+.risk-badge.medium { background: #fff8e1; color: #f57f17; }
+.risk-badge.low    { background: #e8f5e9; color: #2e7d32; }
+
+/* ── BOTTOM ROW ──────────────────────────────── */
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ── WEATHER CHART ───────────────────────────── */
+.chart-wrap { padding: 16px 20px; position: relative; }
+.chart-legend {
+  display: flex; gap: 14px;
+  font-size: 12px; font-weight: 500; color: var(--gray-600);
+}
+.chart-legend span { display: flex; align-items: center; gap: 5px; }
+.line-sample { width: 20px; height: 3px; border-radius: 2px; display: inline-block; }
+.line-sample.blue  { background: var(--blue-lt); }
+.line-sample.amber { background: var(--amber-lt); }
+
+/* ── RISK DISTRIBUTION ───────────────────────── */
+.donut-wrap {
+  padding: 16px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.donut-container {
+  position: relative; width: 140px; height: 140px;
+}
+.donut-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center; pointer-events: none;
+}
+.donut-pct { font-size: 24px; font-weight: 700; color: var(--green-lt); }
+.donut-lbl { font-size: 9px; font-weight: 600; color: var(--gray-600); text-transform: uppercase; letter-spacing: .5px; }
+
+.risk-list { width: 100%; }
+.risk-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 13px;
+}
+.risk-item:last-child { border-bottom: none; }
+.risk-item .risk-name { display: flex; align-items: center; gap: 7px; color: var(--gray-800); }
+.risk-item .risk-count { font-weight: 700; color: var(--gray-900); }
+
+/* ── FOOTER ──────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 24px 0 8px;
+  font-size: 12px; color: var(--gray-600);
+}
+footer span { color: var(--green); font-weight: 600; }
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2,1fr); }
+  .mid-row, .bottom-row { grid-template-columns: 1fr; }
+}
